@@ -1,67 +1,113 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class ChairInteraction : MonoBehaviour
 {
+    // Point où le joueur s'assoit
     public Transform seatPoint;
-    public float interactionDistance = 2f;
-    public string promptMessage = "Appuyez sur E pour vous asseoir";
-    public Transform player;
 
+    // Distance maximale pour interagir avec la chaise
+    public float interactionDistance = 2f;
+
+    // Message affiché pour l'interaction
+    public string promptMessage = "Appuyez sur 'E' pour vous asseoir";
+
+    // Référence à l'armature du joueur
+    public Transform playerArmature;
+
+    // Composant CharacterController du joueur
     private CharacterController controller;
+
+    // Composant Animator du joueur
+    private Animator animator;
+
+    // Indique si le joueur est assis
     private bool isSitting = false;
+
+    // Gestionnaire d'entrées du joueur
+    private StarterAssets.StarterAssetsInputs playerInput;
+
+    // Position du joueur avant de s'asseoir
+    private Vector3 playerArmatureBeforeSitting;
+    
+    // Rotation verrouillée du joueur lorsqu'il est assis
+    private Quaternion lockedRotation;
 
     void Start()
     {
-        controller = player.GetComponent<CharacterController>();
+        // Initialisation des composants nécessaires
+        controller = playerArmature.GetComponent<CharacterController>();
+        animator = playerArmature.GetComponent<Animator>();
+        playerInput = playerArmature.GetComponent<StarterAssets.StarterAssetsInputs>();
     }
 
     void Update()
     {
-        float distance = Vector3.Distance(transform.position, player.position);
+        // Calcul de la distance entre le joueur et la chaise
+        float distance = Vector3.Distance(transform.position, playerArmature.position);
 
-        if (!isSitting && distance <= interactionDistance)
+        if (isSitting)
         {
-            InteractionUIManager.Instance.Show(promptMessage, gameObject);
-
-            if (Input.GetKeyDown(KeyCode.E))
-                Sit();
+            // Verrouille la rotation du joueur et désactive les mouvements
+            playerArmature.rotation = lockedRotation;
+            playerInput.move = Vector2.zero;
+            playerInput.sprint = false;
         }
-        else if (!isSitting)
+
+        if (distance <= interactionDistance)
         {
+            if (!isSitting)
+            {
+                // Affiche le message pour s'asseoir si le joueur est proche
+                InteractionUIManager.Instance.Show(promptMessage, gameObject);
+
+                if (Input.GetKeyDown(KeyCode.E))
+                    Sit(); 
+            }
+            else
+            {
+                // Affiche le message pour se lever si le joueur est déjà assis
+                InteractionUIManager.Instance.Show("Appuyez sur 'E' pour vous lever", gameObject);
+
+                if (Input.GetKeyDown(KeyCode.E))
+                    StandUp(); 
+            }
+        }
+        else
+        {
+            // Cache l'interface d'interaction si le joueur est trop loin
             InteractionUIManager.Instance.Hide(gameObject);
         }
-
-        if (isSitting && Input.GetKeyDown(KeyCode.E))
-            StandUp();
     }
-
 
     void Sit()
     {
+        // Sauvegarde la position du joueur avant de s'asseoir
+        playerArmatureBeforeSitting = playerArmature.position;
+
         isSitting = true;
+        // Désactive le CharacterController pour éviter les mouvements
+        controller.enabled = false;
 
-        if (controller != null)
-            controller.enabled = false;
+        // Positionne et oriente le joueur sur le siège
+        playerArmature.position = seatPoint.position;
+        playerArmature.rotation = seatPoint.rotation;
 
-        // Position assise : on place le joueur un peu plus bas
-        Vector3 sitPosition = seatPoint.position;
-        sitPosition.y += 0.1f; 
+        // Verrouille la rotation actuelle
+        lockedRotation = playerArmature.rotation;
 
-        player.position = sitPosition;
-        player.rotation = seatPoint.rotation;
-
-        InteractionUIManager.Instance.Show("Appuyez sur E pour vous lever", gameObject);
+        // Active l'animation d'assise
+        animator.SetBool("IsSitting", true);
     }
-
 
     void StandUp()
     {
+        // Replace le joueur à sa position initiale
+        playerArmature.position = playerArmatureBeforeSitting;
         isSitting = false;
+        // Réactive le CharacterController
+        controller.enabled = true;
 
-        if (controller != null)
-            controller.enabled = true;
-
-        InteractionUIManager.Instance.Hide(gameObject);
+        // Désactive l'animation d'assise
+        animator.SetBool("IsSitting", false);
     }
-
 }
