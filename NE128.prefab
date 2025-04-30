@@ -544,6 +544,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 9180654266592489042}
     m_Modifications:
+    - target: {fileID: 120089992233672999, guid: 2f68680c72af90644997f217ddd66c21,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2946720457014371723, guid: 2f68680c72af90644997f217ddd66c21,
         type: 3}
       propertyPath: m_Pivot.x
@@ -647,17 +652,32 @@ PrefabInstance:
     - target: {fileID: 5939311304238167986, guid: 2f68680c72af90644997f217ddd66c21,
         type: 3}
       propertyPath: m_fontSize
-      value: 16
+      value: 26
+      objectReference: {fileID: 0}
+    - target: {fileID: 5939311304238167986, guid: 2f68680c72af90644997f217ddd66c21,
+        type: 3}
+      propertyPath: m_margin.x
+      value: -125.982605
+      objectReference: {fileID: 0}
+    - target: {fileID: 5939311304238167986, guid: 2f68680c72af90644997f217ddd66c21,
+        type: 3}
+      propertyPath: m_margin.z
+      value: -185.73438
       objectReference: {fileID: 0}
     - target: {fileID: 5939311304238167986, guid: 2f68680c72af90644997f217ddd66c21,
         type: 3}
       propertyPath: m_fontSizeBase
-      value: 16
+      value: 26
+      objectReference: {fileID: 0}
+    - target: {fileID: 6151131589254022716, guid: 2f68680c72af90644997f217ddd66c21,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -18
       objectReference: {fileID: 0}
     - target: {fileID: 6151131589254022716, guid: 2f68680c72af90644997f217ddd66c21,
         type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -235
+      value: -241
       objectReference: {fileID: 0}
     - target: {fileID: 7092941932832890786, guid: 2f68680c72af90644997f217ddd66c21,
         type: 3}

@@ -12,7 +12,7 @@ public class LightSwitch : MonoBehaviour
     public string promptMessage = "Appuyez sur 'E' pour interagir";
 
     // Référence au transform du joueur (armature)
-    public Transform playerArmature;
+    private Transform playerArmature;
 
     // Matériau des lampes pour changer leur couleur d'émission
     public Material lampMaterial;
@@ -22,8 +22,18 @@ public class LightSwitch : MonoBehaviour
 
     void Start()
     {
-        // Initialisation des lampes en récupérant tous les "Spot Light" sous rootLamps
-        spotLights = GetSpotLightsUnderRoot(rootLamps);
+        GameObject playerObject = GameObject.FindWithTag("Player");
+
+        if (playerObject != null)
+        {
+            playerArmature = playerObject.transform;
+            // Initialisation des lampes en récupérant tous les "Spot Light" sous rootLamps
+            spotLights = GetSpotLightsUnderRoot(rootLamps);
+        } else
+        {
+            Debug.LogError("❌ Aucun objet avec le tag 'Player' trouvé dans la scène.");
+        }
+
     }
 
     void Update()

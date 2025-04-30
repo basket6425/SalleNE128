@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Experimental.GlobalIllumination;
 
 public class DanceZone : MonoBehaviour
 {
@@ -9,7 +10,7 @@ public class DanceZone : MonoBehaviour
     public AudioSource musicSource;
 
     // Référence au transform de l'armature du joueur (pour accéder à l'Animator)
-    public Transform playerArmature;
+    private Transform playerArmature;
 
     // Indique si le joueur est dans la zone
     private bool playerInZone = false;
@@ -19,6 +20,21 @@ public class DanceZone : MonoBehaviour
 
     // Référence à l'Animator pour contrôler les animations
     private Animator animator;
+
+    void Start()
+    {
+        GameObject playerObject = GameObject.FindWithTag("Player");
+
+        if (playerObject != null)
+        {
+            playerArmature = playerObject.transform;
+        }
+        else
+        {
+            Debug.LogError("❌ Aucun objet avec le tag 'Player' trouvé dans la scène.");
+        }
+
+    }
 
     // Méthode appelée lorsqu'un objet entre dans le trigger
     void OnTriggerEnter(Collider other)

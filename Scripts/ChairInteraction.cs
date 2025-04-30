@@ -12,7 +12,7 @@ public class ChairInteraction : MonoBehaviour
     public string promptMessage = "Appuyez sur 'E' pour vous asseoir";
 
     // Référence à l'armature du joueur
-    public Transform playerArmature;
+    private Transform playerArmature;
 
     // Composant CharacterController du joueur
     private CharacterController controller;
@@ -35,9 +35,19 @@ public class ChairInteraction : MonoBehaviour
     void Start()
     {
         // Initialisation des composants nécessaires
-        controller = playerArmature.GetComponent<CharacterController>();
-        animator = playerArmature.GetComponent<Animator>();
-        playerInput = playerArmature.GetComponent<StarterAssets.StarterAssetsInputs>();
+        GameObject playerObject = GameObject.FindWithTag("Player");
+
+        if (playerObject != null)
+        {
+            playerArmature = playerObject.transform;
+            controller = playerObject.GetComponent<CharacterController>();
+            animator = playerObject.GetComponent<Animator>();
+            playerInput = playerObject.GetComponent<StarterAssets.StarterAssetsInputs>();
+        }
+        else
+        {
+            Debug.LogError("❌ Aucun objet avec le tag 'Player' trouvé dans la scène.");
+        }
     }
 
     void Update()
