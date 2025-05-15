@@ -3,33 +3,44 @@ using UnityEngine.AI;
 
 public class MouseAI : MonoBehaviour
 {
-    public Transform[] patrolPoints;
-    private int currentPoint = 0;
+    public float wanderRadius = 9f;
+    public float wanderInterval = 3f;
     private NavMeshAgent agent;
+    private Animator animator;
+    private float timer;
 
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
-
-        if (patrolPoints.Length > 0)
-        {
-            agent.SetDestination(patrolPoints[0].position);
-        }
+        animator = GetComponent<Animator>();
+        timer = wanderInterval;
     }
 
     void Update()
     {
-        if (!agent.pathPending && agent.remainingDistance < 0.2f)
+        timer += Time.deltaTime;
+
+        if (!agent.pathPending && agent.remainingDistance < 0.2f && timer >= wanderInterval)
         {
-            GoToNextPoint();
+            Vector3 newPos = RandomNavSphere(transform.position, wanderRadius);
+            agent.SetDestination(newPos);
+            timer = 0;
         }
+
+        // Animation : Idle <-> Run
+        animator.SetFloat("Speed", agent.velocity.magnitude);
     }
 
-    void GoToNextPoint()
+    public static Vector3 RandomNavSphere(Vector3 origin, float dist)
     {
-        if (patrolPoints.Length == 0) return;
+        Vector3 randDirection = Random.insideUnitSphere * dist;
+        randDirection += origin;
 
-        currentPoint = (currentPoint + 1) % patrolPoints.Length;
-        agent.SetDestination(patrolPoints[currentPoint].position);
+        if (NavMesh.SamplePosition(randDirection, out NavMeshHit navHit, dist, NavMesh.AllAreas))
+        {
+            return navHit.position;
+        }
+
+        return origin;
     }
 }
