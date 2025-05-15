@@ -8,6 +8,7 @@ La salle **NE128** est une salle de classe interactive développée sous Unity d
 - **Voir la lumière réagir visuellement** via les matériaux (émission dynamique)
 - **S’asseoir** sur une chaise réalistement
 - Accéder à une **zone de danse** avec musique et animations déclenchables
+- Observer une **souris animée** se déplaçant librement dans la salle
 
 ---
 
@@ -35,6 +36,12 @@ La salle **NE128** est une salle de classe interactive développée sous Unity d
   - Touche `1`, `2`, `3`, `4` : lance différentes animations de danse
   - Touche `R` : quitte le mode danse
 - Une **musique** se déclenche automatiquement pendant le mode danse
+
+### 🐭 Souris animée avec IA
+- Une **souris animée** est présente dans la salle
+- Elle utilise un système de **NavMesh** pour se déplacer aléatoirement
+- Elle possède des **animations synchronisées** (idle, course)
+- Si le joueur **s’approche suffisamment**, un **son de souris** est joué (persistant pendant quelques secondes après la sortie de la zone)
 
 ---
 
@@ -65,13 +72,25 @@ La salle **NE128** est une salle de classe interactive développée sous Unity d
 - `InteractionUIManager.cs`  
   → Gère l’affichage des textes d’interaction à l’écran
 
+- `MouseAI.cs`  
+  → Contrôle les déplacements aléatoires de la souris via NavMesh
+
+- `MouseSoundTrigger.cs`  
+  → Gère le déclenchement audio quand le joueur s’approche de la souris
+
 ---
 
 ## 📝 À noter
+
 - Le système d'interaction est centralisé et peut être réutilisé facilement sur d'autres objets.
-- Tous les comportements utilisent des composants Unity standards (`Animator`, `AudioSource`, `Collider` avec `IsTrigger`).
-- Certains scripts utilisés sur les GameObject dans la scène ont besoin d'une référence pour le Player (personnage). Pour le bon fonctionnement de ses fonctionnalités, il suffit de chercher dans la scène le player et de glisser **PlayerArmature** comme référence dans les scripts qui ont besoin d'interaction avec le player.
-- Les animations ont été trouvés sur "Mixamo".
+- Tous les comportements utilisent des composants Unity standards (`Animator`, `AudioSource`, `NavMeshAgent`, `Collider` avec `IsTrigger`).
+- Certains scripts utilisés sur les GameObject dans la scène ont besoin d'une référence pour le Player (personnage). 
+Pour le bon fonctionnement de ces fonctionnalités, le **PlayerArmature** doit être équipé du tag : **Player**.
+- Les animations ont été trouvées sur "Mixamo".
+- **Important** : pour que la souris puisse se déplacer sur le sol avec pathfinding, il faut installer le **package Unity `AI Navigation`** depuis le `Package Manager`. Cela permet d’accéder aux composants :
+  - `NavMesh Surface`
+  - `NavMesh Agent`
+  - `NavMesh Modifier`
 
 ## 👤 Auteur
 

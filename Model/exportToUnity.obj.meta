@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 476109ee4cbccb34f9b2f73e93c855f7
+guid: e464c6e765d7e7b4da737df01da0ae12
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
@@ -8,12 +8,12 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Vert.003_Material.002Mat
-    second: {fileID: 2100000, guid: 9c718daa99ab93f44876dcba94292a8e, type: 2}
+    second: {fileID: 2100000, guid: ecacb47e6f3662947945e8ae5a898e31, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Vert_Material.001Mat
-    second: {fileID: 2100000, guid: 1c83d7efb9f21054e973e75ce288fcf2, type: 2}
+    second: {fileID: 2100000, guid: 4def4b86762b938498dfce45a1e068c6, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
